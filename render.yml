@@ -7,9 +7,9 @@ on:
     branches: [ main ]
 
 env:
-  NOTEBOOKS_DIR: examples
-  OUTPUT_DIR: _site
-  RENDER_FORMAT: html,pdf
+  NOTEBOOKS_DIR: projektTransport.ipynb
+  OUTPUT_DIR: report
+  RENDER_FORMAT: pdf
 
 jobs:
   quarto-render:
@@ -54,4 +54,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: rendered-notebooks
-          path: ${{ env.OUTPUT_DIR }}
+          path: ${{ env.projektTransport.pdf }}
