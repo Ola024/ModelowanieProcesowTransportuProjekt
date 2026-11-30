@@ -7,9 +7,9 @@ on:
     branches: [ main ]
 
 env:
-  NOTEBOOKS_DIR: projektTransport.ipynb
-  OUTPUT_DIR: report
-  RENDER_FORMAT: pdf
+  NOTEBOOKS_DIR: slides.ipynb
+  OUTPUT_DIR: slides.html
+  RENDER_FORMAT: html
 
 jobs:
   quarto-render:
