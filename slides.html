@@ -147,8 +147,10 @@ Aleksandra Szczyrba
 <section id="o-projekcie" class="slide level2">
 <h2>O projekcie</h2>
 <ul>
-<li><p>Pytanie badawcze: jak kształt meandr wpływa na szybkość rozprzestrzeniania się znacznika</p></li>
-<li><p>Używane dane: dane znacznikowe z jednego z ćwiczeń laboratoryjnych</p></li>
+<li><p>Pytanie badawcze: jak kształt meandr wpływa na szybkość rozprzestrzeniania się znacznika? Jak musiałaby się zmienić maksymalna prędkość w nurcie rzeki oraz dyfuzja, aby dane znacznikowe zmierzone dla rzeki prostej, pasowały dla rzeki meandrującej? Jak dobre będzie to dopasowanie?</p></li>
+<li><p>Używane dane: znacznikowe z jednego z ćwiczeń laboratoryjnych.</p></li>
+<li><p>Kontrola: warunek Couranta-Friedrichsa-Lewy’ego</p></li>
+<li><p>MAE i RMSE jako zgodność dopasowania</p></li>
 </ul>
 </section>
 <section id="metoda" class="slide level2">
@@ -157,6 +159,12 @@ Aleksandra Szczyrba
 <li>Wykorzystywane metody: równanie adwekcji-dyfuzji 2D - PyMPDATA <span class="math display">\[
 \frac{\partial c}{\partial t}+u\frac{\partial c}{\partial x}+v\frac{\partial c}{\partial y}=D_x\frac{\partial^2 c}{\partial x^2}+D_y\frac{\partial^2 c}{\partial y^2}
 \]</span></li>
+</ul>
+<p>gdzie: <span class="math inline">\(c\)</span> - stężenie znacznika; <span class="math inline">\((u,v)\)</span> - wektor prędkości wody; <span class="math inline">\((D_x,D_y)\)</span> - współczynniki dyfuzji.</p>
+<ul>
+<li>Środek koryta rzeki przyjęto jako sinusoidę <span class="math display">\[
+  y_\text{środek}(x) = L_\text{y}/2 + A \sin{\frac{2\pi x}{\lambda}}
+\]</span> a brzegi rzeki jako translacje jej środka w górę i w dół po osi OY o wartość <span class="math inline">\(\frac{\text{widthRiver}}{2}\)</span>. Nurt rzeki również będzie sinusoidą, lecz przeskalowaną o wybraną stałą oraz z pewnym opóźnieniem.</li>
 </ul>
 </section>
 <section id="rozkład-prędkości" class="slide level2">
@@ -171,12 +179,15 @@ Aleksandra Szczyrba
 </section>
 <section id="analiza-zbieżności-i-stabilności" class="slide level2">
 <h2>Analiza zbieżności i stabilności</h2>
+Optymalny krok czasowy <span class="math inline">\(\Delta t=3.75\)</span> s, liczbę komórek przestrzennych na poziomie 13000 co odpowiadało siatce o krokach przestrzennych <span class="math inline">\((\Delta x, \Delta y)=(20,0.2)\)</span> m.
 <div style="text-align:center">
 <p><img src="images\analiza_zbieznosci.svg"></p>
 </div>
 </section>
 <section id="porównanie-rzeki-prostej-z-meandrującą" class="slide level2">
 <h2>Porównanie rzeki prostej z meandrującą</h2>
+<p>rzeka prosta: <span class="math inline">\(\text{MAE}=0.0154\)</span> i <span class="math inline">\(\text{RMSE}=0.0232\)</span></p>
+rzeka z meandrami: <span class="math inline">\(\text{MAE}=0.0283\)</span> i <span class="math inline">\(\text{RMSE}=0.0406\)</span>
 <div style="text-align:center">
 <p><img src="images\porownanie_A.svg"></p>
 </div>
